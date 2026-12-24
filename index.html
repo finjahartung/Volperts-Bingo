@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Volpert Familienbingo</title>
+<meta name="claude:search" content="Weihnachtliches Familienbingo mit 30 verschiedenen 4x4-Karten. Man wählt eine Christbaumkugel, trägt seinen Namen ein und hakt typische Familienmomente ab. Live-Stand, Spruch auf jeder Karte, Strickpulli-Optik in Rot und Grün.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Archivo:wght@400;600;700&family=Chango&display=swap">
+<style>
+:root{color-scheme:dark;--pine:#123d2c;--pine2:#1b5140;--line:#3b7460;--snow:#fff8ec;--mist:#c5dccf;--red:#c01f2e;--deep:#8f1420;--mint:#a9dcbc;--gold:#f0c45c;--ink:#2a1715;
+--big:"Chango","Arial Black",Impact,sans-serif;--slim:"Archivo Narrow","Arial Narrow","Roboto Condensed",sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--pine);color:var(--snow);font:16px/1.5 "Archivo",system-ui,sans-serif;overflow-x:clip}
+h1,h2,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+h2{font:400 20px/1.15 var(--big)}
+.w{max-width:1080px;margin:0 auto;padding:0 16px}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn{min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid var(--snow);background:none;font-weight:700}
+.btn.go{background:var(--red);border-color:var(--red);color:#fff}
+.btn[data-arm="1"]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--red);text-align:center}
+.knit{height:112px;background-repeat:repeat-x;background-position:center;background-size:auto 112px}
+.top h1{font:400 clamp(26px,8.2vw,80px)/1 var(--big);padding:18px 12px 6px}
+.top h1 span{display:block}
+.top p{font-weight:600;font-size:clamp(16px,2.4vw,20px);padding:0 16px 20px}
+.edge{display:block;width:100%;height:18px;background:radial-gradient(circle at 14px 0,var(--red) 13.5px,transparent 14.5px) 0 0/28px 18px repeat-x}
+</style>
+<header class="top">
+  <div class="knit" id="knit" aria-hidden="true"></div>
+  <h1><span>Volpert</span><span>Familienbingo</span></h1>
+  <p>Fr, 25.12.2026. Sie feiern. Wir haken ab.</p>
+</header>
+<div class="edge" aria-hidden="true"></div>
+
+<style>
+.pick{padding-top:16px;padding-bottom:26px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:5px 12px;border-radius:99px;background:var(--pine2)}
+.pill::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.pill[data-s=on]::before{background:#5fe08f}
+.balls{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:18px 8px;justify-items:center;padding:20px 0 12px}
+.ball{position:relative;width:44px;height:44px;border:0;padding:0;border-radius:50%;background:var(--c);color:var(--t);font:400 16px/1 var(--big);box-shadow:inset -5px -6px 0 rgba(0,0,0,.14)}
+.ball::before{content:"";position:absolute;left:50%;top:-6px;width:14px;height:8px;margin-left:-7px;border-radius:3px 3px 0 0;background:var(--gold)}
+.ball[aria-current=true]{box-shadow:0 0 0 3px var(--pine),0 0 0 6px var(--gold)}
+.ball i{position:absolute;right:-6px;bottom:-6px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:var(--ink);color:var(--snow);font:700 13px/22px "Archivo",sans-serif}
+.ball i.b{background:var(--gold);color:var(--ink)}
+.leg{font-size:14px;color:var(--mist)}
+</style>
+<section class="w pick">
+  <div class="bar"><h2>Such dir eine Kugel aus</h2><span class="pill" id="pill" role="status">Verbinde …</span></div>
+  <div class="balls" id="balls"></div>
+  <p class="leg">Mit Buchstabe: schon vergeben. „du“: deine Karte.</p>
+</section>
+
+<style>
+.play{display:grid;gap:22px;grid-template-columns:minmax(0,1fr);padding-bottom:36px;scroll-margin-top:12px}
+.stat,.board,.rules{background:var(--pine2);border-radius:14px;padding:16px}
+.stat{display:grid;gap:8px}
+.stat .n{font-weight:600;font-size:17px;overflow-wrap:anywhere}
+.stat small{font-size:14px;color:var(--mist)}
+form{display:grid;gap:8px}form label{font-weight:600}
+.f{display:flex;gap:8px;flex-wrap:wrap}
+.f input{flex:1 1 150px;min-height:46px;padding:8px 14px;border-radius:99px;border:2px solid var(--snow);background:var(--snow);color:var(--ink)}
+.err{color:var(--gold);font-weight:600}
+.card{position:relative;container-type:inline-size;background:var(--paper);color:var(--ink);border-radius:12px;max-width:520px;width:100%;margin:0 auto;overflow:hidden}
+.chead{background:var(--red);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px}
+.chead b{font:400 clamp(17px,5.6cqi,27px)/1.1 var(--big)}.chead span{font-weight:700;white-space:nowrap}
+.cbody{padding:8px 10px 14px}
+.who{font-weight:700;font-size:15px;padding:0 2px 4px;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.ho{text-align:center;font:400 22px/1.2 var(--big);color:var(--deep)}
+.cell{position:relative;aspect-ratio:4/5;display:grid;place-items:center;padding:2px;border:1.5px solid rgba(42,23,21,.3);border-radius:7px;background:rgba(255,255,255,.62);color:var(--ink);font:700 clamp(12.5px,3.9cqi,18px)/1.12 var(--slim);text-align:center;hyphens:manual;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.cell:disabled{opacity:1;cursor:default}
+.cell span{position:relative;z-index:1}
+.cell.on::before{content:"";position:absolute;inset:7% 4%;border-radius:48% 52% 45% 55%/54% 46% 54% 46%;background:rgba(40,150,88,.5);transform:rotate(var(--r))}
+.cell.new::before{animation:dab .25s ease-out}
+.cell.win{border-color:var(--deep);box-shadow:inset 0 0 0 2px var(--deep)}
+@keyframes dab{from{transform:rotate(var(--r)) scale(1.5);opacity:0}}
+.joke{padding:12px 4px 0;font-weight:700;font-size:17px;line-height:1.35;text-wrap:balance}
+.stamp{position:absolute;right:6%;bottom:19%;z-index:3;pointer-events:none;transform:rotate(-13deg);font:400 clamp(34px,13cqi,64px)/1 var(--big);color:var(--deep);background:var(--gold);border-radius:10px;padding:.14em .3em}
+.board{display:grid;gap:10px;align-content:start}
+.first{background:var(--gold);color:var(--ink);font-weight:700;padding:10px 14px;border-radius:10px;overflow-wrap:anywhere}
+.rows li{display:flex;gap:6px;align-items:center}
+.row{flex:1;display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;background:none;border:0;padding:7px 0;min-height:50px}
+.row>i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:var(--t);font:400 14px/1 var(--big)}
+.row b,.row small{display:block;overflow-wrap:anywhere}.row small{color:var(--mist);font-size:14px;line-height:1.3}
+.pips{display:flex;gap:4px}.pips u{width:12px;height:12px;border-radius:50%;border:2px solid var(--mist)}.pips u.on{background:var(--gold);border-color:var(--gold)}
+.tag{background:var(--gold);color:var(--ink);font-weight:700;font-size:14px;padding:3px 9px;border-radius:6px}
+.tick{border-top:1px solid var(--line);padding-top:10px;font-size:14px;color:var(--mist);display:grid;gap:4px}
+.tick time{color:var(--snow);font-weight:700;margin-right:8px}
+.act{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}
+@media(max-width:350px){.cell{font-size:11px}.cbody{padding-inline:6px}.grid{gap:3px}}
+@media(min-width:840px){.play{grid-template-columns:minmax(0,520px) minmax(0,1fr);grid-template-rows:auto auto 1fr}#card{grid-column:1;grid-row:1/4}.stat{grid-column:2}.board{grid-column:2}.act{grid-column:2}}
+</style>
+<main class="w play" id="play">
+  <section class="stat" aria-live="polite">
+    <div class="bar"><h2 id="sNo"></h2><small id="sCnt"></small></div>
+    <p class="n" id="sWho"></p>
+    <p id="sMsg"></p>
+    <form id="claim" hidden>
+      <label for="name">Dein Vorname</label>
+      <div class="f"><input id="name" maxlength="20" autocomplete="given-name" placeholder="Wer bist du?"><button class="btn go">Karte nehmen</button></div>
+      <p class="err" id="err" role="alert" hidden></p>
+    </form>
+    <div id="have" hidden><button class="btn" type="button" id="mine">Zu meiner Karte</button></div>
+  </section>
+  <div id="card"></div>
+  <section class="board">
+    <div class="bar"><h2>Live-Stand</h2><small id="bCnt"></small></div>
+    <p class="first" id="first" hidden></p>
+    <p id="none">Noch keine Karte vergeben. Trau dich.</p>
+    <ul class="rows" id="rows"></ul>
+    <ul class="tick" id="tick" hidden aria-label="Zuletzt passiert"></ul>
+  </section>
+  <div class="act"><button class="btn" type="button" id="free" hidden>Karte zurückgeben</button><button class="btn" type="button" id="round" hidden>Neue Runde starten</button></div>
+</main>
+
+<style>
+.how{background:var(--red);padding:30px 0}
+.how ol{display:grid;gap:14px 28px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));padding:14px 0 0}
+.how b{display:block;font-size:18px}
+.all{padding-top:30px;padding-bottom:36px}
+.minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:12px;padding-top:16px}
+.mini{border:0;border-radius:10px;background:var(--paper);color:var(--ink);padding:8px;text-align:left}
+.mini b{display:block;font:700 14px/1.3 "Archivo",sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-bottom:6px}
+.mini div{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+.mini u{aspect-ratio:1;border-radius:4px;background:rgba(42,23,21,.13)}.mini u.on{background:#2b8a55}.mini u.win{background:var(--red)}
+footer{padding-bottom:40px;color:var(--mist);font-size:14px}
+</style>
+<section class="how"><div class="w"><h2>So läuft’s</h2><ol>
+  <li><b>Karte schnappen</b>Kugel antippen, Vornamen eintragen, fertig. Eine Karte pro Handy.</li>
+  <li><b>Augen und Ohren auf</b>Passiert etwas von deiner Karte, tippst du das Feld an. Nochmal tippen nimmt es zurück.</li>
+  <li><b>Vier in einer Reihe</b>Waagerecht, senkrecht oder diagonal. Das erste Bingo gewinnt.</li>
+  <li><b>Nicht nachhelfen</b>Niklas mit Bohnen zu füttern gilt als Wettbewerbsverzerrung.</li>
+</ol></div></section>
+<section class="w all"><h2>Alle 30 Karten</h2><p>Antippen, um zu spicken. Abhaken geht nur auf der eigenen.</p><div class="minis" id="minis"></div></section>
+<footer class="w">Nicht von Oma genehmigt. Der Live-Stand läuft über öffentliche Test-Server, deshalb bitte nur Vornamen eintragen.</footer>
+
+<style>
+.ov{position:fixed;inset:0;z-index:9;display:grid;place-items:center;padding:20px;background:rgba(6,24,16,.8);overflow:hidden}
+.box{position:relative;background:var(--snow);color:var(--ink);border-radius:18px;padding:30px 22px 22px;max-width:360px;width:100%;text-align:center;display:grid;gap:10px;justify-items:center}
+.box strong{font:400 58px/1 var(--big);color:var(--red);transform:rotate(-6deg);animation:slam .4s cubic-bezier(.2,1.5,.4,1)}
+.box b{font-size:19px;overflow-wrap:anywhere}
+@keyframes slam{from{transform:rotate(-6deg) scale(2.3);opacity:0}}
+.fl{position:absolute;top:-20px;width:10px;height:10px;border-radius:50%;background:var(--snow);animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,110vh)}}
+.toast{position:fixed;z-index:10;left:16px;right:16px;bottom:18px;margin:auto;width:fit-content;max-width:420px;background:var(--snow);color:var(--ink);font-weight:600;padding:12px 16px;border-radius:12px}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovT" hidden><div id="flakes" aria-hidden="true"></div>
+  <div class="box"><strong id="ovT">Bingo!</strong><b id="ovN"></b><p id="ovX"></p><button class="btn go" type="button" id="ovC">Weiterfeiern</button></div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+{
+/* ===== Einstellungen ===== */
+// Öffentliche MQTT-Server (kostenlos, ohne Konto). Beide laufen parallel, einer reicht.
+const SERVER=["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt"];
+// Gemeinsamer Raum. Wer dieselbe Seite öffnet, spielt in derselben Runde.
+const RAUM="volpert-bingo/a209ef18fb625b8d";
+// Spielleitung: Adresse mit ?spielleitung am Ende öffnen.
+const LEITUNG=/[?&]spielleitung(=|&|$)/.test(location.search);
+
+// Die 26 Ereignisse (a bis z). \u00AD ist eine unsichtbare Trennstelle.
+const E=["Niklas furzt","Finja ist 7 Minuten leise","Oma sieht jemanden","Bernd vergisst, wie jemand heißt","Joachim spielt Mund\u00ADharmonika oder Quetsche","Sektkorken knallt an die Decke","Kommentar zu Daniels Schnauzer","Kommentar zu einer Frisur","Gott oder Kirche ist Thema","Ess\u00ADverhalten wird beurteilt (vegan & Co.)","Isabel verliert ein Spiel","„Du bist aber groß geworden!“","„Was macht die Schule / Uni?“","„Ihr immer mit euren Handys!“","Handy beim Tippen 1 Meter weg","Jemand sucht die Lesebrille","„Das wäre doch nicht nötig gewesen!“","Jemand kleckert auf die Tischdecke","Politik kommt auf den Tisch","Lennja antwortet nur: ja, nein, gut, schlecht","Jemand krallt sich den ganzen Abend Aurelia","Ellen macht Gänse\u00ADfüßchen in die Luft","Marc weiß es besser","Karola empfiehlt Homöo\u00ADpathie & Co.","Kerstin ist stolz: Mittags gab’s Burger bei Paul","Daniela: „Ach, schmarr doch nicht so!“"];
+// 30 Karten mit je 16 Ereignissen. Keine Viererreihe kommt doppelt vor.
+const K="segpmqkxdutzbcyr mibaevhsjulonwfr lzhipvtgyefakxcu tcdyparvjnouwmzh wlsrbugtxqfckiep gzeibspnvdtjaxmk kihfveapodrxzwlj xmjqgybpauintves btcgmfnovlsyrpkw zhdjcweamtluikxq pclweahunbfomidr ajembtvwfihqdzrg wvcdxunslfyhpokm bajspcnqtwevxdfu fbhguckojmeylzir vnadzpyksihlmqtx dnlywkgxeitromqp bhnvwsifcaozrugj zisondbrxelctphu nagpxyuwfjkscehl oczfrntmedwqygbv zokglrhitqamevyx iuwjcpneqmsfobld bvgkzwyjfrdnhlsc rqytacphmesuinxz iotpgbdwfxjakulv plfysmdkicqajogn zsxwunvetrhlibkg ymsgvcxifzrluako cnplkqwyogbervua".split(" ").map(s=>[...s].map(c=>c.charCodeAt(0)-97));
+const J=["Niklas war’s. Auch wenn er es nicht war.","Daniels Schnauzer hat bald einen eigenen Platz am Tisch.","Sieben Minuten Stille von Finja sind wissenschaftlich nicht belegt.","Bernd kennt dich. Er kommt nur gerade nicht auf den Namen.","Lennjas Jahresrückblick: gut.","Isabel verliert nicht. Sie lässt andere gewinnen.","Oma sieht mehr als jede Überwachungskamera.","Die Lesebrille ist auf dem Kopf. Sie ist immer auf dem Kopf.","Bauchweh nach dem Essen? Karola hat da was. Fünf Kügelchen.","Bei Paul gab es heute Mittag Burger. Frag Kerstin. Oder warte kurz.","Ja, du bist gewachsen. Seit deinem dritten Geburtstag, um genau zu sein.","„Und, was macht die Uni?“ ist keine Frage. Es ist eine Prüfung.","Handyverbot am Tisch gilt für alle unter 30. Alle anderen googeln nur kurz was.","Je weiter das Handy weg ist, desto wichtiger die Nachricht.","Marc weiß, wie dieses Bingo ausgeht. Er wusste es schon immer.","Die weiße Tischdecke wusste, worauf sie sich einlässt.","Politik beginnt nach dem zweiten Glas. Reue nach dem dritten.","Wer Aurelia einmal hat, gibt sie nicht mehr her.","Ein Volpert kommt selten allein. Meistens kommen vier Autos.","Ellen findet das Essen „interessant“. Achte auf die Hände.","Riecht es komisch, ist es Rosenkohl. Oder Niklas.","Der Schnauzer bleibt. Die Kommentare auch.","Wenn Joachim aufsteht, lauf. Oder sing mit.","Bernd ruft erst alle anderen Namen auf. Dann deinen.","Gott sieht alles. Oma sieht es zuerst.","Isabel verlangt Revanche. Vorsichtshalber jetzt schon.","Finja ist leise. Schau sofort nach.","Neue Frisur? Mutig. Heute sind alle da.","Alles in diesem Bingo stimmt. Daniela sagt: Schmarr doch nicht so.","Die Familie kann man sich nicht aussuchen. Die Bingokarte schon."];
+const LEER=["Noch ruhig. Verdächtig ruhig.","Noch nichts passiert. Der Sekt ist aber schon kalt.","Null Treffer. Setz dich näher zu Niklas."];
+const N=30,L=[0,1,2,3].flatMap(i=>[[i*4,i*4+1,i*4+2,i*4+3],[i,i+4,i+8,i+12]]).concat([[0,5,10,15],[3,6,9,12]]);
+
+/* ===== Helfer ===== */
+const $=i=>document.getElementById(i),pad=n=>String(n).padStart(2,"0"),
+esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),
+hm=t=>{const d=new Date(t);return pad(d.getHours())+":"+pad(d.getMinutes())},
+txt=(n,i)=>E[K[n-1][i]],plain=s=>s.replace(/\u00AD/g,""),
+get=k=>{try{return localStorage.getItem("volpert2-"+k)}catch{return null}},
+put=(k,v)=>{try{localStorage.setItem("volpert2-"+k,v)}catch{}},
+rid=()=>[...crypto.getRandomValues(new Uint8Array(8))].map(x=>x.toString(16).padStart(2,"0")).join("");
+const COL=[["#d9303f","#fff"],["#a9dcbc","#123d2c"],["#fff8ec","#8f1420"],["#f0c45c","#2a1715"],["#3f9a6b","#06180f"]],PAP=["#fbdcd9","#d3ecd9","#fff3dc","#fbe6b4","#c4e4d0"];
+const kug=n=>`--c:${COL[(n-1)%5][0]};--t:${COL[(n-1)%5][1]}`,pap=n=>`--paper:${PAP[(n-1)%5]}`;
+let ich=get("ich");if(!/^[a-f0-9]{16}$/.test(ich||"")){ich=rid();put("ich",ich)}
+
+/* ===== Zustand =====
+   st[n] = {g:Runde der Karte, id, o:Besitzer, p:Name, m:[Felder], b:Bingo-Zeit, c:genommen um, s:Zähler}
+   oder {g, frei:1}. Der stärkere Eintrag gewinnt, damit alle Handys zum selben Stand kommen. */
+const st={};let bereit=false,sel=0;const ticker=[];
+const num=x=>Number.isFinite(x)&&x>=0;
+function sauber(d){
+  if(!d||typeof d!=="object"||!Number.isInteger(d.g)||d.g<1||d.g>1e6)return null;
+  if(d.frei)return{g:d.g,frei:1};
+  const p=typeof d.p==="string"?d.p.replace(/\s+/g," ").trim().slice(0,20):"";
+  if(!p||typeof d.id!=="string"||typeof d.o!=="string"||!num(d.c)||!num(d.s)||!Array.isArray(d.m))return null;
+  return{g:d.g,id:d.id.slice(0,40),o:d.o.slice(0,40),p,m:[...new Set(d.m.filter(x=>Number.isInteger(x)&&x>=0&&x<16))],b:num(d.b)?d.b:null,c:d.c,s:d.s};
+}
+function staerker(a,b){ // ist a stärker als b?
+  if(!b)return true;if(!a)return false;
+  if(a.g!==b.g)return a.g>b.g;
+  if(a.frei||b.frei)return !!a.frei&&!b.frei;
+  if(a.id===b.id)return a.s>b.s;
+  return a.c!==b.c?a.c<b.c:a.id<b.id;
+}
+const kart=n=>st[n]&&!st[n].frei?st[n]:null,alle=()=>Array.from({length:N},(_,i)=>i+1);
+const meine=()=>alle().find(n=>kart(n)?.o===ich)||0;
+const merken=()=>put("stand",JSON.stringify(st));
+try{const o=JSON.parse(get("stand")||"{}");for(const n of alle()){const d=sauber(o[n]);if(d)st[n]=d}}catch{}
+function lage(n){
+  const m=new Set(kart(n)?.m||[]);let best=0,win=new Set(),fehlt=new Set();
+  for(const l of L){const k=l.filter(x=>m.has(x)).length;best=Math.max(best,k);if(k===4)l.forEach(x=>win.add(x));if(k===3)fehlt.add(txt(n,l.find(x=>!m.has(x))))}
+  return{m,best,win,fehlt:[...fehlt].map(plain),wins:L.filter(l=>l.every(x=>m.has(x))).length};
+}
+const erster=()=>alle().filter(n=>kart(n)?.b!=null).sort((a,b)=>st[a].b-st[b].b||a-b)[0]||0;
+
+/* ===== Zeichnen ===== */
+let gebaut="";
+function zeichne(){
+  const mi=meine(),me=kart(sel),la=lage(sel),eigen=!!mi&&mi===sel;
+  $("balls").innerHTML=alle().map(n=>{const k=kart(n),b=k&&lage(n).wins;
+    return`<button type="button" class="ball" data-n="${n}" style="${kug(n)}" aria-current="${n===sel}" aria-label="Karte ${n}, ${k?"vergeben an "+esc(k.p):"frei"}">${n}${k?`<i class="${b?"b":""}">${n===mi?"du":esc([...k.p][0].toUpperCase())}</i>`:""}</button>`}).join("");
+  // große Karte: nur neu bauen, wenn eine andere gewählt ist
+  if(gebaut!==sel){gebaut=sel;
+    $("card").innerHTML=`<article class="card" style="${pap(sel)}"><div class="chead"><b>Volpert-Bingo</b><span>Nr. ${sel}</span></div><div class="cbody"><p class="who"></p><div class="grid">${["H","O","H","O"].map(h=>`<span class="ho" aria-hidden="true">${h}</span>`).join("")}${K[sel-1].map((e,i)=>`<button type="button" class="cell${la.m.has(i)?" on":""}" data-i="${i}" style="--r:${(sel*37+i*53)%30-15}deg"><span>${esc(E[e])}</span></button>`).join("")}</div><p class="joke">${J[sel-1]}</p></div><div class="stamp" aria-hidden="true">Bingo</div></article>`}
+  $("card").querySelector(".who").textContent=me?(eigen?me.p+" (du)":me.p):"Noch frei";
+  $("card").querySelector(".stamp").hidden=!la.wins;
+  $("card").querySelectorAll(".cell").forEach((c,i)=>{const on=la.m.has(i);
+    c.classList.toggle("new",on&&!c.classList.contains("on"));c.classList.toggle("on",on);c.classList.toggle("win",la.win.has(i));c.setAttribute("aria-pressed",on);c.disabled=!eigen});
+  // Status
+  $("sNo").textContent="Karte "+sel;$("sCnt").textContent=me?la.m.size+" von 16 abgehakt":"";
+  $("claim").hidden=!bereit||!!me||!!mi;$("have").hidden=!mi||eigen;
+  $("sWho").textContent=me?(eigen?"Deine Karte, "+me.p:"Gespielt von "+me.p):bereit?"Noch frei":"Verbinde mit den anderen …";
+  $("sMsg").textContent=!me?(mi?`Du spielst schon Karte ${mi}.`:"Trag dich ein, dann kannst du abhaken."):la.wins?(eigen?"Bingo! Alle sehen es gerade.":me.p+" hat Bingo."):la.best===3?`Es fehlt nur noch: ${la.fehlt.join(" oder ")}`:la.m.size?`Beste Reihe: ${la.best} von 4.`:eigen?LEER[sel%3]:"Noch nichts abgehakt.";
+  // Live-Stand
+  const li=alle().filter(kart).map(n=>({n,k:kart(n),l:lage(n)})).sort((a,b)=>(a.k.b??1e15)-(b.k.b??1e15)||b.l.best-a.l.best||b.l.m.size-a.l.m.size||a.n-b.n);
+  $("bCnt").textContent=li.length+" von 30 vergeben";$("none").hidden=!!li.length;
+  const f=erster();$("first").hidden=!f;if(f)$("first").textContent=`Erstes Bingo: ${st[f].p} um ${hm(st[f].b)} Uhr`;
+  $("rows").innerHTML=li.map(({n,k,l})=>`<li><button type="button" class="row" data-n="${n}"><i style="${kug(n)}">${n}</i><span><b>${esc(k.p)}${n===mi?" (du)":""}</b><small>${l.wins?"volle Reihe":l.best===3?"wartet auf: "+esc(l.fehlt.join(" oder ")):l.m.size+" von 16 abgehakt"}</small></span>${l.wins?'<span class="tag">Bingo</span>':`<span class="pips" role="img" aria-label="beste Reihe ${l.best} von 4">${[0,1,2,3].map(i=>`<u class="${i<l.best?"on":""}"></u>`).join("")}</span>`}</button>${LEITUNG?`<button type="button" class="btn" data-x="${n}" aria-label="Karte ${n} freigeben">Frei</button>`:""}</li>`).join("");
+  $("tick").hidden=!ticker.length;$("tick").innerHTML=ticker.slice(0,6).map(t=>`<li><time>${hm(t.t)}</time>${esc(t.x)}</li>`).join("");
+  $("minis").innerHTML=alle().map(n=>{const k=kart(n),l=lage(n);return`<button type="button" class="mini" data-n="${n}" style="${pap(n)}"><b>${n} · ${k?esc(k.p):"frei"}</b><div>${K[0].map((_,i)=>`<u class="${l.win.has(i)?"win":l.m.has(i)?"on":""}"></u>`).join("")}</div></button>`}).join("");
+  $("free").hidden=!eigen;$("round").hidden=!LEITUNG;
+  pille();
+}
+function pille(){const on=netz.some(c=>c.da),p=$("pill");p.dataset.s=on?"on":"";p.textContent=VORSCHAU?"Vorschau, nur dieses Gerät":on?`Live, ${alle().filter(kart).length} dabei`:bereit?"Offline, spielt hier weiter":"Verbinde …"}
+let tT;function sag(x){$("toast").textContent=x;$("toast").hidden=false;clearTimeout(tT);tT=setTimeout(()=>$("toast").hidden=true,4200)}
+const melde=x=>{ticker.unshift({t:Date.now(),x});ticker.length=Math.min(ticker.length,12)};
+function jubel(n,x){$("ovN").textContent=`${st[n].p}, Karte ${n}`;$("ovX").textContent=x;$("flakes").innerHTML=Array.from({length:26},(_,i)=>`<i class="fl" style="left:${(i*37)%100}%;animation-duration:${3+i%5}s;animation-delay:-${(i*7)%50/10}s"></i>`).join("");$("ov").hidden=false;$("ovC").focus()}
+const zu=()=>{$("ov").hidden=true;$("flakes").innerHTML=""};
+
+/* ===== Spielen ===== */
+function waehle(n,hin){sel=n;put("sel",n);$("err").hidden=true;zeichne();if(hin)$("play").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
+function setze(n,d){st[n]=d;merken();sende(n);zeichne()}
+function gibFrei(n){melde(`Karte ${n} ist wieder frei.`);setze(n,{g:st[n].g,frei:1})}
+$("card").onclick=e=>{const c=e.target.closest(".cell");if(!c||meine()!==sel)return;
+  const i=+c.dataset.i,k=kart(sel),vor=lage(sel).wins,m=k.m.includes(i)?k.m.filter(x=>x!==i):[...k.m,i];
+  if(m.length>k.m.length)melde(`${k.p}: ${plain(txt(sel,i))}`);
+  st[sel]={...k,m,s:k.s+1};const w=lage(sel).wins;st[sel].b=w?k.b??Date.now():null;
+  setze(sel,st[sel]);
+  if(w>vor)jubel(sel,erster()===sel?"Erstes Bingo des Abends! Bitte würdevoll ausrasten.":"Volle Reihe! Leider war jemand schneller. Nimm dir einen Keks.")};
+$("claim").onsubmit=e=>{e.preventDefault();const p=$("name").value.replace(/\s+/g," ").trim().slice(0,20),er=x=>{$("err").textContent=x;$("err").hidden=false};
+  if(!p){er("Erst den Namen, dann das Vergnügen.");$("name").focus();return}
+  if(kart(sel)||meine())return;
+  if(alle().some(n=>kart(n)?.p.toLowerCase()===p.toLowerCase())){er(`${p} spielt schon. Häng einen Buchstaben dran.`);return}
+  $("name").blur();melde(`${p} spielt Karte ${sel}.`);
+  setze(sel,{g:(st[sel]?.g||0)+1,id:rid(),o:ich,p,m:[],b:null,c:Date.now(),s:0});sag(`Karte ${sel} gehört dir. Viel Glück!`)};
+$("name").value=get("name")||"";$("name").oninput=e=>put("name",e.target.value);
+$("balls").onclick=e=>{const b=e.target.closest("[data-n]");if(b)waehle(+b.dataset.n)};
+$("minis").onclick=e=>{const b=e.target.closest("[data-n]");if(b)waehle(+b.dataset.n,true)};
+function zwei(b,x,f){if(b.dataset.arm==="1"){f();b.dataset.arm="";b.textContent=b.alt;return}b.alt=b.textContent;b.dataset.arm="1";b.textContent=x;setTimeout(()=>{if(b.dataset.arm==="1"){b.dataset.arm="";b.textContent=b.alt}},3500)}
+$("rows").onclick=e=>{const x=e.target.closest("[data-x]");if(x)return zwei(x,"Sicher?",()=>gibFrei(+x.dataset.x));const b=e.target.closest("[data-n]");if(b)waehle(+b.dataset.n,true)};
+$("mine").onclick=()=>waehle(meine());
+$("free").onclick=e=>zwei(e.target,"Wirklich zurückgeben?",()=>gibFrei(sel));
+$("round").onclick=e=>zwei(e.target,"Alle Karten leeren?",()=>{alle().filter(kart).forEach(gibFrei);ticker.length=0;zeichne();sag("Neue Runde. Alle Karten sind frei.")});
+$("ovC").onclick=zu;$("ov").onclick=e=>{if(e.target===$("ov"))zu()};addEventListener("keydown",e=>{if(e.key==="Escape")zu()});
+
+/* ===== Live-Verbindung ===== */
+// In Claude sind Verbindungen nach außen gesperrt, dort läuft die Seite als Vorschau.
+const VORSCHAU=!!self.claude||/claude/.test(location.hostname);
+const netz=[];
+function sende(n,nur){for(const c of nur?[nur]:netz)if(c.da)c.mq.publish(`${RAUM}/${n}`,JSON.stringify(st[n]),{qos:1,retain:true})}
+function kommt(c,topic,roh,pk){
+  const n=+topic.split("/").pop();if(!(n>=1&&n<=N))return;
+  let d=null;try{d=sauber(JSON.parse(new TextDecoder().decode(roh)))}catch{}
+  if(!d)return;c.sah[n]=d;
+  const alt=st[n];
+  if(!staerker(d,alt)){if(c.fertig&&staerker(alt,d)&&kart(n)?.o===ich)sende(n,c);return}
+  const war=kart(n);st[n]=d;merken();const k=kart(n);
+  if(war?.o===ich&&k?.o!==ich){sag(k?`${k.p} war bei Karte ${n} schneller. Nimm dir eine andere.`:"Deine Karte wurde freigegeben. Neue Runde, neues Glück!")}
+  if(c.fertig&&!pk.retain){
+    if(!k)melde(`Karte ${n} ist wieder frei.`);
+    else if(war?.id!==k.id)melde(`${k.p} spielt Karte ${n}.`);
+    else k.m.filter(x=>!war.m.includes(x)).forEach(x=>melde(`${k.p}: ${plain(txt(n,x))}`));
+    if(k&&k.o!==ich&&k.b!=null&&!(war?.id===k.id&&war.b!=null)){melde(`${k.p} hat Bingo!`);jubel(n,erster()===n?`${k.p} hat das erste Bingo. Applaus!`:`${k.p} hat auch Bingo, war aber nicht zuerst.`)}
+  }
+  if(c.fertig)zeichne();
+}
+function los(){if(bereit)return;bereit=true;const m=meine();if(m)sel=m;else if(kart(sel)){const f=alle().filter(n=>!kart(n));if(f.length)sel=f[Math.random()*f.length|0]}}
+function verbinde(){
+  for(const url of SERVER){
+    const c={da:false,fertig:false,sah:{}};netz.push(c);
+    c.mq=mqtt.connect(url,{clientId:"vb_"+rid(),reconnectPeriod:3000,connectTimeout:9000,keepalive:30,resubscribe:false});
+    c.mq.on("connect",()=>{c.da=true;c.fertig=false;c.sah={};
+      c.mq.subscribe(RAUM+"/+",{qos:1},er=>{if(er){c.da=false;return}
+        setTimeout(()=>{if(!c.da)return;c.fertig=true;for(const n of alle())if(st[n]&&staerker(st[n],c.sah[n]))sende(n,c);los();zeichne()},1200)})});
+    c.mq.on("message",(t,r,p)=>kommt(c,t,r,p));
+    c.mq.on("close",()=>{if(c.da){c.da=false;pille()}});
+    c.mq.on("error",()=>{});
+  }
+}
+const lade=u=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=u;s.onload=ok;s.onerror=no;document.head.append(s)});
+
+/* ===== Strickmuster: Tannen, Schnauzer, Sektkorken ===== */
+const M=["......................................","...g..........................g........","..www........................www.......",".wwwww....ww...ww.....g.g...wwwww......","...w.....wwwwwwwww.....g......w........","..www...wwww.w.wwww...ggg....www.......",".wwwww..ww.......ww..wwwww..wwwww......","wwwwwww..............wwwww.wwwwwww.....","...w..................www.....w........","...w..................www.....w........"];
+{const W=38,z=7,F={w:"#fff8ec",g:"#f0c45c",d:"#8f1420"},b=[];
+ const rand=i=>Array.from({length:W},(_,x)=>x%2===i%2?"d":".").join("");
+ const zack=i=>Array.from({length:W},(_,x)=>x%2?(i?".":"w"):(i?"w":".")).join("");
+ const R=[rand(0),zack(0),zack(1),...M.map(r=>r.padEnd(W,".").slice(0,W)),zack(1),zack(0),rand(1)];
+ R.forEach((r,y)=>[...r].forEach((c,x)=>{const X=x*z,Y=y*z;b.push(`<path d="M${X+.5} ${Y}l3 3.2 3-3.2v4l-3 3.2-3-3.2z" fill="${F[c]||"#ae1a28"}"/>`)}));
+ $("knit").style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W*z} ${R.length*z}" width="${W*z}" height="${R.length*z}">${b.join("")}</svg>`)}")`}
+
+/* ===== Start ===== */
+sel=meine()||+get("sel")||0;if(!(sel>=1&&sel<=N))sel=1+(Math.random()*N|0);
+if(VORSCHAU)los();
+zeichne();
+if(!VORSCHAU){
+  setTimeout(()=>{if(!bereit){los();zeichne();sag("Kein Live-Server erreichbar. Du kannst trotzdem spielen, ich versuche es weiter.")}},11000);
+  (self.mqtt?Promise.resolve():lade("https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js").catch(()=>lade("https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"))).then(verbinde).catch(()=>{});
+}
+}
+</script>
+</body>
+</html>
